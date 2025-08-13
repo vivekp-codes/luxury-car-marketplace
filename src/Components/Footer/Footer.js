@@ -6,7 +6,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-heading">
-          <h2>Meet the Developerr</h2>
+          <h2>Meet the Developer</h2>
           <p>Crafted with passion by Vivek P, a self-driven developer focused on building intuitive and scalable web experiences.
             This project reflects real-world skills in frontend and backend integration, responsive UI design, and a commitment to clean,
             maintainable code.</p>
