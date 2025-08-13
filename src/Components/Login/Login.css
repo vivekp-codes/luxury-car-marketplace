@@ -1,38 +1,418 @@
-.loginParentDiv {
-    border: 1px solid black;
-    width: max-content;
-    padding: 10px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 6px;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  
-  .loginParentDiv .input {
-    border-top-color: transparent;
-    border-left-color: transparent;
-    border-right-color: transparent;
-    outline-color: transparent;
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+
+
+
+
+
+body {
+  overflow: hidden; 
+}
+
+.login-container,
+.signup-container {
+  min-height: 100vh;
+  background: url('../../assets/logandsign-background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  position: relative;
+  z-index: 1;
   
-  .loginParentDiv button {
+}
+
+
+.left-panel {
+  flex: 2;
+  margin: 10px;
+  background-color: rgba(255, 255, 255, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  max-width: none;
+  color: white;
+  animation: fadeSlideIn 1s ease-in-out;
+
+}
+
+.welcom {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  color: #ffffff;
+  font-size: 28px;
+}
+
+.wel-content {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 15px;
+  width: 100%;
+  text-align: justify;
+  padding: 0 20px;
+}
+
+
+.right-panel {
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  flex: 1;
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeSlideIn 2s ease-in-out;
+
+}
+
+.right-panel h2 {
+  margin-bottom: 30px;
+  color: #0004ff;
+  font-weight: 900;
+}
+
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #aaa;
+}
+
+.input-group input {
+  width: 100%;
+  height: 50px;
+  padding: 10px 12px 10px 35px;
+  border: 1px solid #fdfcfb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #ecf1f1;
+}
+
+.login-btn {
+  padding: 5px;
+  width: 100%;
+  height: 40px;
+  border: none;
+  background: #0004ff;
+  color: #EEEEEE;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.login-btn:hover {
+  background: #3860f3f5;
+  color: #111;
+}
+
+
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+}
+
+.spinner2 {
+  width: 48px;
+  height: 48px;
+  border: 5px solid transparent;
+  border-top: 5px solid #0004ff;
+  border-right: 5px solid rgba(0, 0, 0, 0);
+  border-bottom: 5px solid #0004ff;
+  border-left: 5px solid rgba(0, 0, 0, 0);
+  border-radius: 50%;
+  animation: spin 1s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.03) 20%, transparent 70%);
+  box-shadow: 0 0 8px rgba(7, 7, 7, 0);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+    padding: 20px 10px;
+  }
+
+  .left-panel, .right-panel {
+    max-width: 100%;
     width: 100%;
-    height: 48px;
-    /* border-color: transparent; */
-    background-color: #002f34;
-    color: whitesmoke;
-    font-weight: 900;
+    margin: 0;
   }
-  .loginParentDiv button:hover {
-    background-color: white;
-    color: #002f34;
-    border: 2px solid #002f34;
+
+  .right-panel {
+    padding: 20px;
+    height: auto;
+    margin-top: 10px;
   }
+
+  .wel-content {
+    font-size: 14px;
+    text-align: justify;
+    padding: 0 10px;
+  }
+
+  .welcom {
+    font-size: 22px;
+  }
+
+  .spinner-wrapper {
+    height: 50px;
+  }
+
+  .spinner2 {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+.signup-btn {
+  padding: 5px;
+  width: 100%;
+  height: 40px;
+  border: none;
+  background: #00ff0d;
+  color: #111;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-family: 'Inter', sans-serif;
+}
+
+.signup-btn:hover {
+  background: #0ed212f5;
+  color: #EEEEEE;
+}
+
+
+.custom-toast {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+
+.Toastify__toast--success {
+  background: #00ff3c;
+  color: #111;
+}
+
+.Toastify__toast--error {
+  background: #ff0015;
+  color: #111;
+}
+
+
+.Toastify__toast--info {
+  background: #002aff;
+  color: #111;
+}
+
+
+.Toastify__close-button {
+  color: white;
+}
+
+
+.social-login {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.or-text {
+  margin-bottom: 10px;
+  color: #EEEEEE;
+  font-weight: 500;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #000;
+  border: none;
+  padding-right: 30px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 16px;
+  min-width: 150px;
+  height: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+.g{
+  color: #111;
+  margin-left: 25px;
+  font-size: 20px;
+}
+
+.f{
+  color: #111;
+  font-size: 20px;
+  margin-left: 25px;
+
+}
+
+.g:hover{
+  color: #EEEEEE;
+  margin-left: 25px;
+  font-size: 20px;
+}
+
+.f:hover{
+  color: #EEEEEE;
+  margin-left: 25px;
+  font-size: 20px;
+}
+
+.social-btn.google{
+  background-image: linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,0,0) 12.5%,rgb(242, 112, 17) 12.5%, rgb(242, 112, 17) 25%,rgb(239,206,21) 25%, rgb(239,206,21) 37.5%,rgb(215,243,27) 37.5%, rgb(215,243,27) 50%,rgb(21,220,98) 50%, rgb(21,220,98) 62.5%,rgb(7,148,11) 62.5%, rgb(7,148,11) 75%,rgb(19,98,227) 75%, rgb(19,98,227) 87.5%,rgb(9,33,249) 87.5%, rgb(9,33,249) 100%);
+}
+
+.social-btn.google:hover{
   
-  .loginParentDiv a {
-    display: flex;
-    justify-content: center;
-    cursor: pointer;
+  background-image: linear-gradient(90deg, rgb(147,9,9) 0%, rgb(147,9,9) 12.5%,rgb(143,64,9) 12.5%, rgb(143,64,9) 25%,rgb(150,129,6) 25%, rgb(150,129,6) 37.5%,rgb(128,146,11) 37.5%, rgb(128,146,11) 50%,rgb(11,148,64) 50%, rgb(11,148,64) 62.5%,rgb(7,109,10) 62.5%, rgb(7,109,10) 75%,rgb(6,56,140) 75%, rgb(6,56,140) 87.5%,rgb(5,19,142) 87.5%, rgb(5,19,142) 100%);
+}
+
+.social-btn.facebook{
+  background-image: radial-gradient(circle at top right, rgb(105, 135, 213) 0%, rgb(105, 135, 213) 14.286%,rgb(94, 121, 206) 14.286%, rgb(94, 121, 206) 28.572%,rgb(82, 107, 199) 28.572%, rgb(82, 107, 199) 42.858%,rgb(71, 94, 193) 42.858%, rgb(71, 94, 193) 57.144%,rgb(59, 80, 186) 57.144%, rgb(59, 80, 186) 71.43%,rgb(48, 66, 179) 71.43%, rgb(48, 66, 179) 85.716%,rgb(36, 52, 172) 85.716%, rgb(36, 52, 172) 100.002%);
+}
+
+.social-btn.facebook:hover{
+  background-image: radial-gradient(circle at top right, rgb(81,95,138) 0%, rgb(81,95,138) 14.286%,rgb(67,89,154) 14.286%, rgb(67,89,154) 28.572%,rgb(46,64,121) 28.572%, rgb(46,64,121) 42.858%,rgb(40,55,127) 42.858%, rgb(40,55,127) 57.144%,rgb(27,39,113) 57.144%, rgb(27,39,113) 71.43%,rgb(18,30,111) 71.43%, rgb(18,30,111) 85.716%,rgb(11,19,92) 85.716%, rgb(11,19,92) 100.002%);
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
   }
-  
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow: hidden;
+}
+
+.authPage {
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+.authPage body {
+  overflow: hidden;
+}
+
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-y: auto;   
+    overflow-x: hidden; 
+  }
+
+  .authPage {
+    height: auto;       
+    overflow: visible;  
+  }
+}
+
+/* Responsive Toast Adjustments */
+@media (max-width: 768px) {
+  .custom-toast {
+    position: fixed;
+    left: 0;
+    right: 0;
+    margin: 0 auto; 
+    top: auto;
+    bottom: 20px;
+    width: calc(100% - 40px);
+    max-width: 300px;
+    font-size: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-toast {
+    position: fixed;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: calc(100% - 30px);
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+}

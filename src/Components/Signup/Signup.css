@@ -1,38 +1,423 @@
-.signupParentDiv {
-    border: 1px solid black;
-    width: max-content;
-    padding: 10px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 6px;
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
+
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  
-  .signupParentDiv .input {
-    border-top-color: transparent;
-    border-left-color: transparent;
-    border-right-color: transparent;
-    outline-color: transparent;
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+
+
+
+body {
+  overflow: hidden; 
+}
+
+
+.login-container,
+.signup-container {
+  min-height: 100vh;
+  background: url('../../assets/logandsign-background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  position: relative;
+  z-index: 1;
   
-  .signupParentDiv button {
+}
+
+
+
+.glass-card {
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  padding: 10px;
+  color: #fff;
+}
+
+.left-panel {
+  flex: 2;
+  margin-left: 10px;
+  background-color: #eeeeee00;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  max-width: none;
+  margin-right: 20px;
+  animation: fadeSlideIn 1s ease-in-out;
+
+}
+
+.sign-in-btn {
+  padding: 5px;
+  width: 100%;
+  height: 40px;
+  border: none;
+  background: #0004ff;
+  color: #EEEEEE;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-family: 'Inter', sans-serif;
+}
+
+.sign-in-btn:hover {
+  background: #3860f3f5;
+  color: #111;
+}
+
+.right-panel {
+  margin-left: 100px;
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 40px;
+  height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  font-family: 'Inter', sans-serif;
+  flex: 1;
+  max-width: 400px;
+  width: 50%;
+  margin: auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeSlideIn 2s ease-in-out;
+
+}
+
+.right-panel h2 {
+  margin-bottom: 30px;
+  color: #0004ff;
+  font-weight: 900;
+}
+
+
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+.input-grouplock{
+  position: relative;
+}
+
+.input-grouplock i{
+  position: absolute;
+  top: 25px;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #aaa;
+}
+
+
+.input-group {
+  position: relative;
+}
+
+.input-grouplock input {
+  width: 100%;
+  height: 50px;
+  padding: 10px 12px 10px 35px;
+  border: 1px solid #fdfcfb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s;
+  font-family: 'Inter', sans-serif;
+
+}
+
+.input-grouplock input:focus {
+   border-color: #ecf1f1;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #aaa;
+}
+
+.input-group input {
+  width: 100%;
+  height: 50px;
+  padding: 10px 12px 10px 35px;
+  border: 1px solid #fdfcfb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s;
+  font-family: 'Inter', sans-serif;
+
+}
+
+.input-group input:focus {
+   border-color: #ecf1f1;
+}
+
+.signup-btn1 {
+  padding: 5px;
+  width: 100%;
+  height: 40px;
+  border: none;
+  background: #0004ff;
+  color: #EEEEEE;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-family: 'Inter', sans-serif;
+}
+
+.signup-btn1:hover {
+  background: #3860f3f5;
+  color: #111;
+}
+
+.login1-btn {
+  padding: 5px;
+  width: 100%;
+  height: 40px;
+  border: none;
+  background: #00ff0d;
+  color: #111;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-family: 'Inter', sans-serif;
+}
+
+.login1-btn:hover {
+  background: #0ed212f5;
+  color: #EEEEEE;
+}
+
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+}
+
+.spinner2 {
+  width: 48px;
+  height: 48px;
+  border: 5px solid transparent;
+  border-top: 5px solid #0004ff;
+  border-right: 5px solid rgba(0, 0, 0, 0);
+  border-bottom: 5px solid #0004ff;
+  border-left: 5px solid rgba(0, 0, 0, 0);
+  border-radius: 50%;
+  animation: spin 1s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(0,0,0,0.03) 20%, transparent 70%);
+  box-shadow: 0 0 8px rgba(7, 7, 7, 0);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+.welcom {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  color: #ffffff;
+
+}
+
+.wel-content {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 15px;
+  width: 100%;
+  text-align: justify;
+
+}
+
+@media (max-width: 768px) {
+  .signup-container {
+    flex-direction: column;
+    padding: 20px 10px;
+  }
+
+  .left-panel, .right-panel {
+    max-width: 100%;
     width: 100%;
-    height: 48px;
-    /* border-color: transparent; */
-    background-color: #002f34;
-    color: whitesmoke;
-    font-weight: 900;
+    margin: 0;
   }
-  .signupParentDiv button:hover {
-    background-color: white;
-    color: #002f34;
-    border: 2px solid #002f34;
+
+  .right-panel {
+    padding: 20px;
+    height: auto;
+    margin-top: 10px;
   }
-  
-  .signupParentDiv a {
-    display: flex;
-    justify-content: center;
-    cursor: pointer;
+
+  .wel-content {
+    font-size: 14px;
+    text-align: justify;
+    padding: 0 10px;
   }
-  
+
+  .welcom {
+    font-size: 22px;
+  }
+
+  .spinner-wrapper {
+    height: 50px;
+  }
+
+  .spinner2 {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+.custom-toastt {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+/* Success */
+.Toastify__toast--success {
+  background: #00ff3c;
+  color: #111;
+}
+
+/* Error */
+.Toastify__toast--error {
+  background: #ff0015;
+  color: #111;
+}
+
+/* Warning */
+.Toastify__toast--warning {
+  background: #f6ff00;
+  color: #111;
+}
+
+/* Info */
+.Toastify__toast--info {
+  background: #002aff;
+  color: #111;
+}
+
+.Toastify__close-button {
+  color: white;
+}
+
+
+.password-hint {
+  color: #c7c7c7;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  margin-left: 8px; 
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow: hidden;
+}
+
+.authPage {
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+.authPage body {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-y: auto;   
+    overflow-x: hidden; 
+  }
+
+  .authPage {
+    height: auto;       
+    overflow: visible;  
+  }
+}
+
+
+@media (max-width: 768px) {
+  .custom-toastt {
+    position: fixed;
+    left: 0;
+    right: 0;
+    margin: 0 auto; 
+    top: auto;
+    bottom: 20px;
+    width: calc(100% - 40px);
+    max-width: 300px;
+    font-size: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-sizing: border-box; 
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-toastt {
+    width: calc(100% - 30px);
+    font-size: 13px;
+    padding: 10px 14px;
+    margin-right: 65px;
+  }
+}
